@@ -110,3 +110,8 @@
 @media(min-width:1001px){.hero{grid-template-columns:.92fr 1.08fr}.hero h1{font-size:clamp(64px,7vw,108px)}}
 @media(max-width:1000px){.hero{grid-template-columns:1fr 1fr;min-height:690px}.hero h1{font-size:clamp(58px,8vw,88px)}}
 @media(max-width:720px){.hero{display:flex;flex-direction:column;min-height:0;padding-top:55px;padding-bottom:60px;gap:5px}.hero-copy{width:100%;padding-top:0}.hero h1{font-size:clamp(62px,15vw,92px);line-height:.84;margin:23px 0}.hero-visual{width:100%;height:390px;margin:5px 0 0;transform:none!important}.plant-3d-hint{left:8px;top:8px;font-size:6px}}
+
+/* Visible fallback when WebGL or the 3D module cannot start */
+.plant-3d-fallback{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#111711}
+.plant-3d-fallback img{width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(.75) contrast(1.08)}
+.plant-3d-fallback span{position:absolute;left:14px;bottom:14px;padding:9px 12px;background:rgba(9,14,10,.88);border:1px solid rgba(255,125,70,.4);color:#f0c0a8;font-size:8px;letter-spacing:.13em}
