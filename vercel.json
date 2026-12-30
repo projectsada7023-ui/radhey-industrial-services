@@ -4,11 +4,11 @@
   "rewrites": [
     {
       "source": "/admin",
-      "destination": "/index.html"
+      "destination": "/admin/index.html"
     },
     {
       "source": "/portal",
-      "destination": "/index.html"
+      "destination": "/admin/index.html"
     }
   ]
 }
