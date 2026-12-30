@@ -37,7 +37,7 @@ import {SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY} from '/supabase-config.js';
 const supabase=createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const form=document.querySelector('#loginForm'),status=document.querySelector('#status'),button=document.querySelector('#submitBtn');
 const allowed=['owner','admin','operations','hr','site_supervisor','accounts'];
-async function checkExistingSession(){try{const {data:{user}}=await supabase.auth.getUser();if(!user)return;const {data:roles,error}=await supabase.from('user_roles').select('role').eq('user_id',user.id);if(!error&&roles?.some(x=>allowed.includes(x.role)))location.replace('/admin');}catch(e){console.warn('Existing session check did not complete.');}}
+async function checkExistingSession(){try{const {data:{user}}=await supabase.auth.getUser();if(!user)return;const {data:roles,error}=await supabase.from('user_roles').select('role').eq('user_id',user.id);if(!error&&roles?.some(x=>allowed.includes(x.role)))location.replace('/admin/index.html');}catch(e){console.warn('Existing session check did not complete.');}}
 form.addEventListener('submit',async event=>{
  event.preventDefault();const email=form.elements.email.value.trim(),password=form.elements.password.value;
  if(!email||!password){status.textContent='Enter your email and password.';return;}
@@ -49,7 +49,7 @@ form.addEventListener('submit',async event=>{
   const {data:roles,error:roleError}=await supabase.from('user_roles').select('role').eq('user_id',user.id);
   if(roleError)throw new Error('Signed in, but access could not be checked: '+roleError.message);
   if(!roles?.some(x=>allowed.includes(x.role))){await supabase.auth.signOut();throw new Error('This account is not authorized for the RADHEY admin portal.');}
-  status.style.color='#b8d8a7';status.textContent='Access verified. Opening your admin dashboard…';location.assign('/admin');
+  status.style.color='#b8d8a7';status.textContent='Access verified. Opening your admin dashboard…';location.assign('/admin/index.html');
  }catch(error){status.style.color='#ffb18e';status.textContent=error?.message||'Sign-in failed. Check your connection and try again.';button.disabled=false;button.textContent='SIGN IN TO ADMIN ↗';}
 });
 checkExistingSession();
