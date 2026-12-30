@@ -9,10 +9,6 @@
     {
       "source": "/portal",
       "destination": "/index.html"
-    },
-    {
-      "source": "/admin/login",
-      "destination": "/index.html"
     }
   ]
 }
