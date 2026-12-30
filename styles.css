@@ -115,3 +115,32 @@
 .plant-3d-fallback{position:absolute;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#111711}
 .plant-3d-fallback img{width:100%;height:100%;object-fit:cover;opacity:.72;filter:saturate(.75) contrast(1.08)}
 .plant-3d-fallback span{position:absolute;left:14px;bottom:14px;padding:9px 12px;background:rgba(9,14,10,.88);border:1px solid rgba(255,125,70,.4);color:#f0c0a8;font-size:8px;letter-spacing:.13em}
+
+
+/* Hero composition: cement plant photograph above the lowered interactive 3D model */
+.cement-hero-visual{background-image:linear-gradient(180deg,#101710,#182018 55%,#101710)!important}
+.hero-photo-banner{position:absolute;z-index:5;top:0;left:0;right:0;height:26%;overflow:hidden;border-bottom:1px solid rgba(255,126,71,.48);background:#202a20}
+.hero-photo-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,13,9,.78),rgba(8,13,9,.12) 72%),linear-gradient(0deg,rgba(8,13,9,.38),transparent 55%)}
+.hero-photo-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 48%;filter:saturate(.82) contrast(1.08)}
+.hero-photo-banner span{position:absolute;z-index:1;left:18px;bottom:13px;display:flex;flex-direction:column;gap:4px}
+.hero-photo-banner b{font:700 15px var(--display);letter-spacing:.12em;color:#fff}
+.hero-photo-banner small{font-size:7px;letter-spacing:.16em;color:#ffb08c}
+.cement-plant-canvas{top:27%!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:73%!important}
+.plant-halo{top:70%;width:340px;height:340px}
+.plant-3d-hint{top:29%;left:14px}
+.label-raw{top:40%}.label-silo{top:39%}
+.cement-hero-visual .plant-data{bottom:3%}
+.plant-3d-fallback{top:27%;height:73%;bottom:0}
+.hero-photo-inset{display:none!important}
+@media(max-width:720px){
+ .hero-photo-banner{height:29%}
+ .hero-photo-banner span{left:10px;bottom:9px}
+ .hero-photo-banner b{font-size:12px}
+ .hero-photo-banner small{font-size:6px}
+ .cement-plant-canvas{top:30%!important;height:70%!important}
+ .plant-3d-hint{top:31%;left:8px}
+ .plant-halo{top:72%;width:250px;height:250px}
+ .plant-label{font-size:6px;padding:5px 6px}
+ .label-raw{top:43%}.label-silo{top:43%}
+ .plant-3d-fallback{top:30%;height:70%}
+}
