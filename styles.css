@@ -144,3 +144,21 @@
  .label-raw{top:43%}.label-silo{top:43%}
  .plant-3d-fallback{top:30%;height:70%}
 }
+
+
+/* Refined hero balance: larger real plant photo, compact centered 3D model */
+.hero-photo-banner{height:36%!important}
+.hero-photo-banner img{object-position:center 46%}
+.cement-plant-canvas{top:39%!important;left:9%!important;width:82%!important;height:58%!important;bottom:auto!important}
+.plant-3d-fallback{top:39%!important;left:9%!important;width:82%!important;height:58%!important;bottom:auto!important}
+.plant-halo{top:72%;width:280px;height:280px}
+.plant-3d-hint{top:38%!important;left:10%!important}
+.cement-hero-visual .plant-data{bottom:2%}
+@media(max-width:720px){
+ .hero-photo-banner{height:35%!important}
+ .hero-photo-banner img{object-position:center 48%}
+ .cement-plant-canvas{top:38%!important;left:3%!important;width:94%!important;height:60%!important}
+ .plant-3d-fallback{top:38%!important;left:3%!important;width:94%!important;height:60%!important}
+ .plant-3d-hint{top:37%!important;left:8px!important}
+ .plant-halo{top:73%;width:220px;height:220px}
+}
