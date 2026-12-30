@@ -14,9 +14,9 @@ if (!isAdmin) {
   async function initCementPlant3D(){
     const canvas=$('#cementPlant3D');if(!canvas)return;
     try{
-      const T=await import('https://esm.sh/three@0.170.0');
+      const T=await import('https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js');
       const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,100);
-      camera.position.set(14,10,17);
+      camera.position.set(22,16,26);
       const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
       renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.shadowMap.enabled=true;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
       scene.add(new T.HemisphereLight(0xdce8d7,0x202820,2));
@@ -59,9 +59,9 @@ if (!isAdmin) {
       canvas.addEventListener('pointerup',()=>{down=false;auto=true});canvas.addEventListener('pointercancel',()=>down=false);
       canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.5,zoom+(e.deltaY>0?-.06:.06)))},{passive:false});
       const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);resize();
-      const clock=new T.Clock();function draw(){const t=clock.getElapsedTime();if(auto&&!down)plant.rotation.y+=.0015;kiln.rotation.x=Math.PI/2;rollerGroup.rotation.y=t*.7;fans.forEach((f,i)=>f.rotation.z=t*1.6+i);camera.position.set(14*zoom,10*zoom,17*zoom);camera.lookAt(0,3,0);renderer.render(scene,camera);requestAnimationFrame(draw)}draw();
+      const clock=new T.Clock();function draw(){const t=clock.getElapsedTime();if(auto&&!down)plant.rotation.y+=.0015;rollerGroup.rotation.y=t*.7;fans.forEach((f,i)=>f.rotation.z=t*1.6+i);camera.position.set(22*zoom,16*zoom,26*zoom);camera.lookAt(0,4,0);renderer.render(scene,camera);requestAnimationFrame(draw)}draw();
       canvas.dataset.ready='true';
-    }catch(err){console.warn('Interactive 3D unavailable; using static plant artwork.',err);canvas.style.display='none';$('.cement-plant-svg')?.style.setProperty('display','block','important')}
+    }catch(err){console.error('RADHEY 3D plant failed to initialize:',err);canvas.style.display='none';let fallback=$('#plant3DFallback');if(!fallback){fallback=document.createElement('div');fallback.id='plant3DFallback';fallback.className='plant-3d-fallback';fallback.innerHTML='<img src="https://upload.wikimedia.org/wikipedia/commons/2/26/Cement-plant.jpg" alt="Cement plant industrial equipment"><span>3D VIEW UNAVAILABLE · INDUSTRIAL PLANT</span>';canvas.parentElement.insertBefore(fallback,canvas.nextSibling)}}
   }
   initCementPlant3D();
 
