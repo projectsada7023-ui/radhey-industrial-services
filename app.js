@@ -10,6 +10,61 @@ if (!isAdmin) {
   $$('#mainNav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});
   $$('.reveal').forEach(el=>observer.observe(el));
+
+  async function initCementPlant3D(){
+    const canvas=$('#cementPlant3D');if(!canvas)return;
+    try{
+      const T=await import('https://esm.sh/three@0.170.0');
+      const scene=new T.Scene(),camera=new T.PerspectiveCamera(38,1,.1,100);
+      camera.position.set(14,10,17);
+      const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true});
+      renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.shadowMap.enabled=true;renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+      scene.add(new T.HemisphereLight(0xdce8d7,0x202820,2));
+      const sun=new T.DirectionalLight(0xffe2c8,3);sun.position.set(8,15,10);sun.castShadow=true;scene.add(sun);
+      const glow=new T.PointLight(0xff713b,100,28);glow.position.set(-7,5,-5);scene.add(glow);
+      const steel=new T.MeshStandardMaterial({color:0x879787,metalness:.75,roughness:.3}),bright=new T.MeshStandardMaterial({color:0xc8d2c2,metalness:.72,roughness:.25}),dark=new T.MeshStandardMaterial({color:0x26352a,metalness:.5,roughness:.4}),hot=new T.MeshStandardMaterial({color:0xff713b,emissive:0x641c07,metalness:.35});
+      const plant=new T.Group();scene.add(plant);
+      const box=(w,h,d,mat,x,y,z,parent=plant)=>{const o=new T.Mesh(new T.BoxGeometry(w,h,d),mat);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
+      const cylinder=(r1,r2,len,mat,x,y,z,parent=plant)=>{const o=new T.Mesh(new T.CylinderGeometry(r1,r2,len,32),mat);o.position.set(x,y,z);o.rotation.z=Math.PI/2;o.castShadow=true;parent.add(o);return o};
+      const line=(a,b,r,mat)=>{const d=new T.Vector3().subVectors(b,a),o=new T.Mesh(new T.CylinderGeometry(r,r,d.length(),8),mat);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());plant.add(o);return o};
+      box(18,.22,10,dark,0,-.2,0);
+      // Preheater tower, platforms and cyclone vessels
+      box(2.6,8,2.1,dark,-3,4,0);
+      for(let y=1.2;y<8;y+=1.3){box(2.9,.12,2.4,bright,-3,y,0);line(new T.Vector3(-4.35,y,1.2),new T.Vector3(-1.65,y+1.1,1.2),.035,steel)}
+      for(let i=0;i<4;i++){const y=2+i*1.4;cylinder(.55,.7,.9,steel,-3,y,1.3);cylinder(.16,.25,.65,dark,-3,y-.7,1.3)}
+      box(.45,2,.45,steel,-3,9,0);cylinder(.28,.28,1.2,bright,-3,10.5,0);
+      // Kiln shell and three rotating tyre rings on support rollers
+      const kiln=new T.Group();kiln.position.set(1,2.3,0);kiln.rotation.z=-.16;plant.add(kiln);
+      const shell=new T.Mesh(new T.CylinderGeometry(1,1,8,48),bright);shell.rotation.z=Math.PI/2;shell.castShadow=true;kiln.add(shell);
+      const tyres=[];
+      for(const x of [-2.7,0,2.7]){const ring=new T.Mesh(new T.TorusGeometry(1.03,.12,12,48),steel);ring.position.x=x;ring.rotation.y=Math.PI/2;kiln.add(ring);tyres.push(ring);for(const z of [-1,1]){const r=new T.Mesh(new T.CylinderGeometry(.32,.32,1.15,24),steel);r.rotation.z=Math.PI/2;r.position.set(x,z*1.28,0);kiln.add(r)}}
+      cylinder(.2,.12,1.3,hot,4.65,0,0,kiln);
+      // Cooler deck and rotating fan assemblies
+      box(3.5,1.5,2.5,dark,5.8,1.2,0);for(let i=0;i<10;i++)box(.12,1.1,2.1,bright,4.3+i*.3,1.25,0);
+      const fans=[];for(const x of [5,6.5,8]){const fan=new T.Group();fan.position.set(x,2.2,1.65);const hub=new T.Mesh(new T.CylinderGeometry(.16,.16,.3,20),bright);hub.rotation.x=Math.PI/2;fan.add(hub);for(let i=0;i<6;i++){const blade=box(.13,.72,.1,bright,0,.38,0,fan);blade.rotation.z=i*Math.PI/3}plant.add(fan);fans.push(fan)}
+      // VRM body, grinding table, three rollers and drive gearbox
+      cylinder(1.2,1.35,1.8,dark,-6.1,1.5,2);cylinder(1.25,1.25,.22,bright,-6.1,2.5,2);
+      const rollerGroup=new T.Group();rollerGroup.position.set(-6.1,2.7,2);plant.add(rollerGroup);
+      for(let i=0;i<3;i++){const r=new T.Mesh(new T.CylinderGeometry(.24,.24,1.05,24),bright);r.position.set(Math.cos(i*2.094)*.7,0,Math.sin(i*2.094)*.7);r.rotation.z=Math.PI/2;rollerGroup.add(r)}
+      box(1.2,.65,1.1,hot,-6.1,.4,2);
+      // Cement silos with conical roofs, support legs and connecting pipe
+      for(let i=0;i<3;i++){const x=5.8+i*1.7;cylinder(.9,.9,4.4,bright,x,5.1,-3);const roof=new T.Mesh(new T.ConeGeometry(.9,.65,32),steel);roof.position.set(x,7.6,-3);plant.add(roof);for(let j=0;j<4;j++){const a=j*Math.PI/2;line(new T.Vector3(x+Math.cos(a)*.55,3,-3+Math.sin(a)*.55),new T.Vector3(x+Math.cos(a)*.55,.1,-3+Math.sin(a)*.55),.05,steel)}}
+      // Belt conveyor, transfer chute, pipe rack and structural walkways
+      line(new T.Vector3(-8,.7,-2),new T.Vector3(-3,4,-2),.18,bright);line(new T.Vector3(-7,.75,-2.2),new T.Vector3(-2.9,3.65,-2.2),.055,hot);
+      for(let x=-1;x<5;x+=1.4){line(new T.Vector3(x,3,-2.4),new T.Vector3(x,6,-2.4),.045,steel);line(new T.Vector3(x,6,-2.4),new T.Vector3(x+1.4,6,-2.4),.045,steel)}
+      for(let y of [1.3,3.2,5.1,7]){line(new T.Vector3(-4.6,y,1.3),new T.Vector3(-1.5,y,1.3),.025,hot);line(new T.Vector3(-4.6,y+.5,1.3),new T.Vector3(-1.5,y+.5,1.3),.02,bright)}
+      let down=false,px=0,py=0,auto=true,zoom=1;
+      canvas.addEventListener('pointerdown',e=>{down=true;auto=false;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});
+      canvas.addEventListener('pointermove',e=>{if(!down)return;plant.rotation.y+=(e.clientX-px)*.008;plant.rotation.x=Math.max(-.3,Math.min(.3,plant.rotation.x+(e.clientY-py)*.004));px=e.clientX;py=e.clientY});
+      canvas.addEventListener('pointerup',()=>{down=false;auto=true});canvas.addEventListener('pointercancel',()=>down=false);
+      canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.5,zoom+(e.deltaY>0?-.06:.06)))},{passive:false});
+      const resize=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);resize();
+      const clock=new T.Clock();function draw(){const t=clock.getElapsedTime();if(auto&&!down)plant.rotation.y+=.0015;kiln.rotation.x=Math.PI/2;rollerGroup.rotation.y=t*.7;fans.forEach((f,i)=>f.rotation.z=t*1.6+i);camera.position.set(14*zoom,10*zoom,17*zoom);camera.lookAt(0,3,0);renderer.render(scene,camera);requestAnimationFrame(draw)}draw();
+      canvas.dataset.ready='true';
+    }catch(err){console.warn('Interactive 3D unavailable; using static plant artwork.',err);canvas.style.display='none';$('.cement-plant-svg')?.style.setProperty('display','block','important')}
+  }
+  initCementPlant3D();
+
   const visual=$('#heroVisual'); visual?.addEventListener('pointermove',e=>{if(innerWidth<720)return;const r=visual.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;visual.style.transform=`rotateY(${x*7}deg) rotateX(${-y*6}deg)`}); visual?.addEventListener('pointerleave',()=>visual.style.transform='');
   $$('.tilt-card').forEach(card=>{card.addEventListener('pointermove',e=>{if(innerWidth<900)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateY(${x*3}deg) rotateX(${-y*3}deg) translateY(-2px)`});card.addEventListener('pointerleave',()=>card.style.transform='')});
   const formData=form=>Object.fromEntries(new FormData(form).entries());
