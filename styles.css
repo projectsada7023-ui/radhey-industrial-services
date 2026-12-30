@@ -162,3 +162,8 @@
  .plant-3d-hint{top:37%!important;left:8px!important}
  .plant-halo{top:73%;width:220px;height:220px}
 }
+
+
+/* Centered welcome headline over the cement plant hero photograph */
+.hero-photo-banner .hero-welcome-title{position:absolute;z-index:3;left:50%;top:43%;transform:translate(-50%,-50%);width:90%;margin:0;text-align:center;font:700 clamp(20px,2.6vw,34px)/1.15 var(--display);letter-spacing:.025em;color:#fff;text-shadow:0 3px 18px rgba(0,0,0,.85);pointer-events:none}
+@media(max-width:720px){.hero-photo-banner .hero-welcome-title{top:42%;width:94%;font-size:clamp(17px,4.6vw,25px);line-height:1.12}}
