@@ -216,3 +216,19 @@
 .am-panel .admin-table a{color:#f39a6d;text-decoration:none}
 @media(max-width:1050px){.am-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.am-two-col{grid-template-columns:1fr}}
 @media(max-width:650px){.am-page-head{flex-direction:column}.am-live{align-self:flex-start}.am-kpi-grid{grid-template-columns:1fr 1fr;gap:8px}.am-kpi{padding:13px}.am-kpi>span{font-size:7px}.am-kpi>strong{font-size:26px}.am-panel{padding:14px}.am-form{grid-template-columns:1fr}.am-form .am-wide{grid-column:auto}.am-alert-list>div{grid-template-columns:30px 1fr}.am-alert-list button{grid-column:2;justify-self:start}.am-panel-head{flex-direction:column}}
+
+/* Moving industrial safety and site-workflow gallery */
+.field-gallery-marquee{overflow:hidden;position:relative;margin:8px -2px 0;padding:2px 2px 14px;mask-image:linear-gradient(90deg,transparent,#000 2.5%,#000 97.5%,transparent)}
+.field-gallery-track{display:flex;gap:16px;width:max-content;animation:radhey-safety-marquee 42s linear infinite;will-change:transform}
+.field-gallery-marquee:hover .field-gallery-track,.field-gallery-marquee:focus-within .field-gallery-track{animation-play-state:paused}
+.field-slide{flex:0 0 clamp(280px,34vw,430px);margin:0;overflow:hidden;position:relative;background:#20271f;border:1px solid rgba(225,235,220,.13)}
+.field-slide img{display:block;width:100%;height:clamp(220px,25vw,315px);object-fit:cover;filter:saturate(.82) contrast(1.06);transition:transform .6s,filter .6s}
+.field-slide:hover img{transform:scale(1.035);filter:saturate(1.02) contrast(1.06)}
+.field-slide figcaption{min-height:94px;padding:14px 15px;display:flex;flex-direction:column;gap:6px}
+.field-slide figcaption b{font:700 13px var(--display);letter-spacing:.1em;color:#f0f2e9}
+.field-slide figcaption span{font-size:10px;color:#aab5a4}
+.field-slide figcaption a{align-self:flex-start;margin-top:3px;color:var(--orange);font-size:8px;letter-spacing:.12em;text-decoration:none}
+.field-slide figcaption a:hover{text-decoration:underline}
+@keyframes radhey-safety-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:650px){.field-gallery-marquee{margin-right:-20px;margin-left:-20px}.field-slide{flex-basis:82vw}.field-slide img{height:225px}.field-gallery-track{gap:12px}}
+@media(prefers-reduced-motion:reduce){.field-gallery-track{animation:none;transform:none}.field-gallery-marquee{overflow-x:auto;mask-image:none}}
