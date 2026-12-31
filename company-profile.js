@@ -99,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
       let x=L, h=rowH[ri];
       r.forEach((cell,ci)=>{
         if(ri===0){doc.setFillColor(...DARK);doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(7);}
-        else{doc.setFillColor(ri%2? ...PALE : 255,ri%2? ...PALE : 255,ri%2? ...PALE : 255);doc.setTextColor(...MID);doc.setFont("helvetica","normal");doc.setFontSize(7);}
+        else{if(ri%2){doc.setFillColor(...PALE);}else{doc.setFillColor(255,255,255);}doc.setTextColor(...MID);doc.setFont("helvetica","normal");doc.setFontSize(7);}
         doc.rect(x,ty,widths[ci],h,"F");doc.setDrawColor(...LINE);doc.rect(x,ty,widths[ci],h,"S");
         doc.text(doc.splitTextToSize(cell,widths[ci]-4),x+2,ty+5);x+=widths[ci];
       });ty+=h;
