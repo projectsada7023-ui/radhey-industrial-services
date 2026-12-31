@@ -232,3 +232,26 @@
 @keyframes radhey-safety-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(max-width:650px){.field-gallery-marquee{margin-right:-20px;margin-left:-20px}.field-slide{flex-basis:82vw}.field-slide img{height:225px}.field-gallery-track{gap:12px}}
 @media(prefers-reduced-motion:reduce){.field-gallery-track{animation:none;transform:none}.field-gallery-marquee{overflow-x:auto;mask-image:none}}
+
+/* Public capability, safety and quality sections */
+.capability-section,.safety-quality{padding-top:100px;padding-bottom:105px;border-top:1px solid var(--line)}
+.capability-head,.safety-quality-head{display:flex;align-items:flex-end;justify-content:space-between;gap:35px;margin:30px 0 38px}
+.capability-head h2,.safety-quality-head h2{font:800 clamp(42px,6vw,76px)/.9 var(--display);margin:0 0 14px;max-width:760px}
+.capability-head p,.safety-quality-head p{max-width:590px;color:#aeb5a8;font-size:13px;line-height:1.8;margin:0}
+.capability-head .btn{flex-shrink:0}
+.capability-grid,.safety-quality-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.capability-card,.safety-quality-grid article{min-width:0;padding:26px 23px;background:linear-gradient(145deg,#1c241c,#141914);border:1px solid rgba(220,232,214,.13)}
+.capability-card>span{font-size:8px;letter-spacing:.16em;color:var(--orange)}
+.capability-card h3{font:800 30px/.95 var(--display);margin:22px 0 14px}
+.capability-card p,.safety-quality-grid p{font-size:11px;line-height:1.8;color:#aeb5a8}
+.capability-card ul,.safety-quality-grid ul{padding-left:16px;margin:18px 0 0;color:#cbd0c5;font-size:10px;line-height:1.9}
+.capability-card li::marker,.safety-quality-grid li::marker{color:var(--orange)}
+.safety-quality{background:linear-gradient(180deg,#141913,#10120f)}
+.safety-quality-head{display:block;max-width:850px}
+.safety-quality-head p{max-width:690px}
+.safety-quality-grid{margin-top:35px}
+.sq-number{font:800 35px var(--display);color:var(--orange);margin-bottom:20px}
+.safety-quality-grid h3{font:700 20px var(--display);letter-spacing:.04em;margin-bottom:12px}
+.capability-disclaimer{margin:25px 0 0;padding:16px 18px;border-left:2px solid var(--orange);background:#191e18;color:#929c8e;font-size:10px;line-height:1.8}
+@media(max-width:900px){.capability-head{align-items:flex-start;flex-direction:column}.capability-grid,.safety-quality-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.capability-section,.safety-quality{padding-top:70px;padding-bottom:70px}.capability-grid,.safety-quality-grid{grid-template-columns:1fr}.capability-card,.safety-quality-grid article{padding:21px}.capability-head .btn{width:100%}}
